@@ -1,0 +1,13 @@
+{
+  "name": "@jungle/core",
+  "version": "0.1.0",
+  "description": "Deterministic jungle/dnb rhythm engine. Zero dependencies.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}

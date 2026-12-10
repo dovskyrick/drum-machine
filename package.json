@@ -1,0 +1,16 @@
+{
+  "name": "drum-machine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One rhythm engine, two products: a browser drum machine and a VST3.",
+  "workspaces": [
+    "core",
+    "web"
+  ],
+  "scripts": {
+    "test": "npm test -w @jungle/core",
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web"
+  },
+  "license": "MIT"
+}
