@@ -307,6 +307,7 @@ void JungleMachineProcessor::setStateInformation (const void* data, int size)
     xml->removeAttribute ("pattern");
 
     state.replaceState (juce::ValueTree::fromXml (*xml));
+    cancelPendingUpdate();
 
     jungle::Pattern restored;
     if (patternText.isNotEmpty() && decodePattern (patternText, restored))

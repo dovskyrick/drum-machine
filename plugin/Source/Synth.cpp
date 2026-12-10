@@ -288,8 +288,6 @@ void Synth::enqueueStep (double boundaryPpq, int step)
         queue[(size_t) queueTail] = Trigger { time, v, cell.velocity };
         queueTail = next;
     }
-
-    visibleStep.store (step, std::memory_order_relaxed);
 }
 
 void Synth::render (float* left, float* right, int numSamples,
@@ -328,6 +326,8 @@ void Synth::render (float* left, float* right, int numSamples,
         {
             const auto& trigger = queue[(size_t) queueHead];
             startVoice (trigger.voice, trigger.velocity);
+            visibleStep.store ((int) (std::floor (trigger.ppq / 0.25 + 1.0e-9)) % kSteps,
+                               std::memory_order_relaxed);
             queueHead = (queueHead + 1) % (int) queue.size();
         }
 
